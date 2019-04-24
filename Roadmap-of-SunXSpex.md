@@ -1,5 +1,3 @@
-The purpose of SunXSpex is to provide X-ray spectroscopy tools in Python for the analysis of hard X-ray (HXR) solar data.  It is drawn from the SSW X-ray package written in IDL
-
 # Functionalities
 
 **Needs:** Database of Intensities as a function of temperature at all line energies.  (Stored at SSW/packages/xray/SSWDB/CHIANTI/chianti_lines_1_10_v71.sav)
