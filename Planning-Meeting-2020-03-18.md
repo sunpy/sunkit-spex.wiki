@@ -11,4 +11,6 @@ Topics
 * PR statuses
 * Goals about compatibility, equivalence to current IDL
 * Concrete test cases for RHESSI, NuStar, Fermi ...?
-* Repo stuff actions, tests, etc
+* Repo stuff actions, tests, pipelines
+
+****
