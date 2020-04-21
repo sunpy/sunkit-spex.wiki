@@ -16,11 +16,12 @@ Topics
 
 ## Discussion
 * Testing parameter ranges
-   Low energy cut-off 3-200KeV
-   Break energy 5 - 32MeV
-   High energy cut-off 100 - 32MeV
+  * Brem
+  * Low energy cut-off 3-200KeV
+  * Break energy 5 - 32MeV
+  * High energy cut-off 100 - 32MeV
    
-   1 - 100 MK
+  * 1 - 100 MK
 
 
 ## Action items:
