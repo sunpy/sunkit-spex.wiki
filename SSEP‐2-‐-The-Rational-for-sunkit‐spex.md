@@ -1,0 +1,73 @@
+# SSEP-2 - The Rational for sunkit-spex 
+
+| SSEP          | 2                                                   |
+|---------------|-----------------------------------------------------|
+| Title         | The Rational for sunkit-spex                        |
+| Author(s)     | [First Last](https://orcid.org/0000-0000-0000-0000) |
+| Contact Email | <me@myemail.org>                                    |
+| Date-created  | YYYY-MM-DD                                          |
+| Date-updated  | YYYY-MM-SS                                          |
+| Type          | Informational                                       |
+| Discussion    | link to discussion if available                     |
+| Status        | < Discussiom \| Accepted \| Rejected >              |
+
+## Introduction
+
+A number of factors have lead to the need for a new package to facilitate the analysis of current and future solar 
+X-ray observations and other spectral data. While the initial focus of sunkit-spex is to support solar X-ray 
+observations the intent to support more type of data in the future. 
+
+There are currently a number of X-ray spectrometer which observer the Sun from different positions in the Heliosphere.
+each with their own unique capabilities (energy and temporal ranges and resolution). The move towards more open and science
+
+Open science, FAIR, reproducible
+
+## Discussion
+
+The discussion is perhaps best lead by stating high level goals and requirements:
+* Open Development (community lead) - more than just publishing the source code
+* Open Source
+* Python first or at least very good python interfaces
+* Interactive Analysis (easily change time and energy ranges, models, spectra)
+* Data container for spectra supporting a standard API to N-dimensional spectral observations from different detectors and instruments in different locations (distances) in the Heliosphere
+* Model and fit potentially complex (non-isotropic, polarisation, spatial, etc) models to sets of observations simultaneously.
+   * In particular simultaneous fits which each observation can have different statistics
+* Analyse large numbers of spectra for single event and many events
+* Support user defined models.
+* Solar Specific Models
+
+### Existing Packages and Libaries
+| Library                                  | OSPEX | SHERPA | XSPEC |
+|------------------------------------------|-------|--------|-------|
+| Open Development                         | 🟠    | 🟠     | 🟠   |
+| Open Source                              | 🔴    | 🟢     | 🟢   |
+| Pythonic                                 | 🔴    | 🟡     | 🟡   |
+| Interactive Analysis                     | 🟢    |        | 🟠   |
+| Data Container                           | 🟢    | 🟡     | 🟠   |
+| Joint Fitting <br> (indiviaul statiscics) | 🔴    | 🟠     | 🟠   |
+| Support large numbers of spectra         | 🟢    |        |      |
+| User defined models                      | 🟠    | 🟢     | 🟢   |
+| Solar Specific models                    |  🟢    |        |       |
+
+🟢Good, 🟡Ok,🟠 Not great,🔴 Bad  
+
+#### [OSPEX](https://hesperia.gsfc.nasa.gov/ssw/packages/spex/doc/ospex_explanation.htm#OSPEX%20vs%20SPEX)
+OSPEX (Object Spectral Executive) is an object-oriented interface for X-ray spectral analysis of solar data and the next
+generation of SPEX (Spectral Executive). OSPEX is a defacto standard in solar X-ray analysis. OSPEX is written in IDL a
+proprietary and commercially licenced language. While the OSPEX source code is available and changes can be requested it
+doesn't follow modern open development practices. The commerial liceanse and development pratices can cause issue with
+open science mandates. OSPEX provides access to specific solar model e.g. the thick and thin target hard X-ray models 
+and their deriviaties. OSPEX provides and GUI and scripting interface and support the analysis of many spectra.
+
+#### [Sherpa]()
+
+#### [XSPEC]()
+
+
+## The need and desire for sunkit-spex
+
+Open development
+Python
+solar model
+imaging spectrocopy
+future instruments and model (polarisation, directivity, imaging spectrocpy, focusing optics)
