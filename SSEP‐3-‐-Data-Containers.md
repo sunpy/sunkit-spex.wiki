@@ -13,55 +13,73 @@
 
 ## Introduction
 
-X-ray observations and associated information has different shapes, sizes, types and formats. A crucial aspect of 
-sunkit-spex is the development of data containers which offer standardised access (APIs) to the spectra and associated
-data required to analyse them. As there are now numerous X-ray observatories in different locations in the heliosphere
-old assumption of constant location and distance to from the source can no longer me be made. Current X-ray instruments 
-can produce event lists,  1D (e.g. energy), 2D (e.g. time, energy ), 3D (space, space, energy) and even 4D spectra 
-(space, space, energy, time) while future instrument may also record other properties such as polarisation. It is often 
-possible and necessary to transform/represent a higher dimensional spectra as a lower for example by summing over time 
-in a 2D (time, energy) to obtain an 1D spectra.
+Spectral X-ray data used in solar and heliospheric science come in a wide variety of shapes, formats, and dimensions, depending on the instrument and observational mode. A crucial part of the Sunkit-SPEX architecture is the implementation of standardized, extensible data containers that provide a consistent API for working with spectral data and associated metadata.
+
+As heliophysics moves beyond Earth-centric observations, assumptions about observer location, instrument distance from the source, and projection geometry must be explicitly encoded in data structures. Instruments now produce event lists, 1D spectra (e.g., energy), 2D (e.g., time-energy), 3D (e.g., space-space-energy), and even 4D datasets (space-space-energy-time). Future missions may add additional dimensions such as polarisation.
+
+Moreover, many analyses require transforming or collapsing higher-dimensional spectra into lower dimensions (e.g., summing over time in a 2D spectra to obtain time-integrated 1D spectra), and this must be reflected consistently across both the data and the instrument response
 
 > [!NOTE]
-> Event-list should probablly be in a different SSEP ?
+> This SSEP addresses spectral data containers. Event lists will be addressed in a separate proposal.
 
-In addition to the spectra themselves a required aspect of X-ray analysis is the spectral response of the instrument. 
-The spectral response information can come in similarly varied shapes, sizes, types and formats in some case the 
-information is split into different files.  A key challenge is to support the same API on the SR data container and the 
-spectra container, this is critical as what ever operations are carried out on the spectra the appropriate corresponding
-actions must be also carried out on the spectral response. As an example take the case of summing over adjacent spectral
-energy bins the same action must be performed on the response however this action can be more complex.
+In addition to the spectral measurements, any scientific analysis must also incorporate the spectral response of the instrument. These response functions often come in separate files and diverse formats, and their structure may not directly mirror the data itself. However, any transformation applied to the spectral data (e.g., binning or slicing) must also be applied coherently to the response. For instance, summing adjacent energy bins requires rebinning the corresponding columns in the response matrix—often a non-trivial operation.
 
-Further both the spectra and spectral response will both come with associated meta data which may contain important 
-information necessary for analysis and fitting
+A core requirement is that the spectral data and the instrument response share a compatible and coordinated API to ensure joint operations are applied consistently. Both objects must also preserve and expose relevant metadata, including coordinate frames, exposure information, and instrumental context.
 
-Thie SSEP aims to lay out the high level API for the spectral data object/s. Event list data will delt with in separate 
-SSEP. 
+This SSEP outlines the high-level design and required features for spectral data containers in Sunkit-SPEX.
 
 ## Discussion
 
 ### Inspiration from Exising Data Containers
-[sunpy](https://docs.sunpy.org/en/stable/) has two data containers which we can draw from namely 
+Sunkit-SPEX can draw inspiration and leverage design patterns from several existing Python packages:
+
+**[sunpy](https://docs.sunpy.org/en/stable/)** 
+
+Two data containers which can be drawn from namely 
 [Map](https://docs.sunpy.org/en/stable/reference/map.html) and 
-[TimeSeries](https://docs.sunpy.org/en/stable/reference/timeseries.html). As there position of the instrument
+[TimeSeries](https://docs.sunpy.org/en/stable/reference/timeseries.html). As the position of the instruments
 can no longer be fixed and assumed to be roughly earth located the maps coordinate frame and observer location 
 properties provide a possible approach to incorporating this information.
 
-[specutils](https://specutils.readthedocs.io/en/latest/) Spectrum1D, SpectrumCollection and SpectrumList are designed to
-hold exactly the kind of data we need to but from a slightly different domain. The differences and some of the potential 
+**[specutils](https://specutils.readthedocs.io/en/latest/)**
+
+Spectrum1D, SpectrumCollection and SpectrumList are designed to
+hold exactly the kind of spectral data need to but from a slightly different domain. The differences and some of the potential 
 issues are discussed on this [XraySpectrum1D class with loaders](https://github.com/astropy/specutils/pull/427#top) now 
 admittedly very old PR. Essentially the difficulties in mapping operations and information from the spectra to the 
 response.  
 
-[NDCube 2.0](https://docs.sunpy.org/projects/ndcube/en/stable/introduction.html) provides a number of high level object 
+**[NDCube 2.0](https://docs.sunpy.org/projects/ndcube/en/stable/introduction.html)**
+
+NDCube provides a number of high level object 
 for representing multidimensional data with a particular focus on WCS and GWCS namely NDCube, NDCubeSequence and 
 NDCollection. The similarity between the specutils containers and the NDCub containers is no accident specutils is based
 on the NDCube objects. Further sunpy Map is in the processing of being refactored to eventually be and NDCube. Recent 
 progress on sliceable metadata makes NDCube
 
 ### One Container, Two Container, 3
-The question of how many high level (public API) objects is not trivial a single n-dimensional spectrum object 
-The spectrometer response information can come in a number of
+We propose the definition of at least two primary container classes:
+
+1. Spectrum
+A flexible, multi-dimensional container for spectral measurements.
+* Based on or inspired by NDCube.
+* Must support slicing, indexing, and collapsing operations (e.g., summing over time).
+* Encapsulates metadata such as observation time, instrument position, and exposure.
+* Should support transformations like rebinning, stacking, or unit conversion.
+
+2. SpectrometerResponse
+* A container that mirrors the Spectrum API and represents the instrument’s response.
+* Supports consistent operations with the Spectrum container (e.g., rebinning, masking).
+* Supports different  (e.g., RMF+ARF or SRM) when applicable.
+* May support chained responses (e.g., detector + optics).
+* Should support lazy loading and chunking for large file sizes.
+* Should support modelling i.e parameters of the response can be fit from data
+
+Unified API Principles
+* Identical indexing/slicing semantics for data and response.
+* Coordinate-aware metadata and observer location tracking.
+* Compatible with Astropy Units and Quantities, WCS and GWCS
+
 
 ### What is data and what metadata
 Following NDCube we can define metadata as 
@@ -70,6 +88,6 @@ Following NDCube we can define metadata as
 
 #### **Spectrum**
 
-#### **SpectrometerResponse**
+#### **Response**
 
 ## Decision
