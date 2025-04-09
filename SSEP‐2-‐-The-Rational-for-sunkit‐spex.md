@@ -15,12 +15,10 @@
 
 A number of factors have lead to the need for a new package to facilitate the analysis of current and future solar 
 X-ray observations and other spectral data. While the initial focus of sunkit-spex is to support solar X-ray 
-observations the intent to support more type of data in the future. 
+observations the intent to support more types of observation and models in the future.
 
-There are currently a number of X-ray spectrometer which observer the Sun from different positions in the Heliosphere.
-each with their own unique capabilities (energy and temporal ranges and resolution). The move towards more open and science
 
-Open science, FAIR, reproducible
+There are currently a number of X-ray spectrometer which observe the Sun from different positions in the Heliosphere so previously acceptable assumption of rough Earth based locations and distances are no longer valid. Additionally each instrument has their own unique capabilities (energy and temporal ranges and resolutions) and characteristics.  Further these observation from different vantage point off the possibly to study addition X-ray emission properties such  as directivity. The move towards more open, fair and reproducible science has led to a trend away from the use closed source and or commercial languages, libraries and packages. Moreover a trend toward open development and programming knowledge and skill has a towards python.
 
 ## Discussion
 
@@ -31,23 +29,23 @@ The discussion is perhaps best lead by stating high level goals and requirements
 * Interactive Analysis (easily change time and energy ranges, models, spectra)
 * Data container for spectra supporting a standard API to N-dimensional spectral observations from different detectors and instruments in different locations (distances) in the Heliosphere
 * Model and fit potentially complex (non-isotropic, polarisation, spatial, etc) models to sets of observations simultaneously.
-   * In particular simultaneous fits which each observation can have different statistics
-* Analyse large numbers of spectra for single event and many events
-* Support user defined models.
+   * In particular simultaneous fits which each spectra and model pair can have different statistics
+* Analyse large numbers of spectra in large number of events
+* Support user defined models
 * Solar Specific Models
 
 ### Existing Packages and Libaries
-| Library                                  | OSPEX | SHERPA | XSPEC |
-|------------------------------------------|-------|--------|-------|
-| Open Development                         | 🟠    | 🟠     | 🟠   |
-| Open Source                              | 🔴    | 🟢     | 🟢   |
-| Pythonic                                 | 🔴    | 🟡     | 🟡   |
-| Interactive Analysis                     | 🟢    |        | 🟠   |
-| Data Container                           | 🟢    | 🟡     | 🟠   |
-| Joint Fitting <br> (indiviaul statiscics) | 🔴    | 🟠     | 🟠   |
-| Support large numbers of spectra         | 🟢    |        |      |
-| User defined models                      | 🟠    | 🟢     | 🟢   |
-| Solar Specific models                    |  🟢    |        |       |
+| Library                                  | OSPEX | SHERPA | XSPEC | SPEX |
+|------------------------------------------|-------|--------|-------|------|
+| Open Development                         | 🟠    | 🟠     | 🟠   | |
+| Open Source                              | 🔴    | 🟢     | 🟢   | |
+| Pythonic                                 | 🔴    | 🟡     | 🟡   | |
+| Interactive Analysis                     | 🟢    |        | 🟠   | |
+| Data Container                           | 🟢    | 🟡     | 🟠   | |
+| Joint Fitting <br> (individual statistics) | 🔴    | 🟠     | 🟠   | |
+| Support large numbers of spectra         | 🟢    |        |      | |
+| User defined models                      | 🟠    | 🟢     | 🟢   | |
+| Solar Specific models                    |  🟢    |        |       | |
 
 🟢Good, 🟡Ok,🟠 Not great,🔴 Bad  
 
@@ -69,5 +67,5 @@ and their deriviaties. OSPEX provides and GUI and scripting interface and suppor
 Open development
 Python
 solar model
-imaging spectrocopy
-future instruments and model (polarisation, directivity, imaging spectrocpy, focusing optics)
+imaging spectroscopy
+support current multi-viewpoint observation and future instruments and models (polarisation, directivity, imaging spectroscopy, focusing optics)
