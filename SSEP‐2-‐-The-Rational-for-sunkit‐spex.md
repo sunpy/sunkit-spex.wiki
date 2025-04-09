@@ -13,26 +13,33 @@
 
 ## Introduction
 
-A number of factors have lead to the need for a new package to facilitate the analysis of current and future solar 
-X-ray observations and other spectral data. While the initial focus of sunkit-spex is to support solar X-ray 
-observations the intent to support more types of observation and models in the future.
+A number of factors have led to the need for a modern, open, and extensible package to support the analysis of current and future solar X-ray and related spectral data. While the initial focus of Sunkit-SPEX is solar X-ray spectroscopy, the long-term vision includes support for broader heliophysics and astrophysical applications.
 
+There are now multiple X-ray spectrometers observing the Sun from various vantage points in the heliosphere. This undermines the validity of Earth-centric assumptions used in older tools. Each instrument also comes with unique capabilities—energy ranges, time resolutions, spectral sensitivities—and requires flexible tools to support comparative and joint analyses. Multi-point observations allow new diagnostics, such as directivity and anisotropy, that legacy tools were not designed to handle.
 
-There are currently a number of X-ray spectrometer which observe the Sun from different positions in the Heliosphere so previously acceptable assumption of rough Earth based locations and distances are no longer valid. Additionally each instrument has their own unique capabilities (energy and temporal ranges and resolutions) and characteristics.  Further these observation from different vantage point off the possibly to study addition X-ray emission properties such  as directivity. The move towards more open, fair and reproducible science has led to a trend away from the use closed source and or commercial languages, libraries and packages. Moreover a trend toward open development and programming knowledge and skill has a towards python.
+Simultaneously, the scientific community is transitioning away from closed-source software and commercial languages such as IDL, in favor of open development ecosystems. Python, in particular, has become the dominant language for scientific computing, offering a rich ecosystem of packages, community engagement, and lower entry barriers.
 
-## Discussion
+## Detailed Description
 
-The discussion is perhaps best lead by stating high level goals and requirements:
-* Open Development (community lead) - more than just publishing the source code
-* Open Source
-* Python first or at least very good python interfaces
-* Interactive Analysis (easily change time and energy ranges, models, spectra)
-* Data container for spectra supporting a standard API to N-dimensional spectral observations from different detectors and instruments in different locations (distances) in the Heliosphere
-* Model and fit potentially complex (non-isotropic, polarisation, spatial, etc) models to sets of observations simultaneously.
-   * In particular simultaneous fits which each spectra and model pair can have different statistics
-* Analyse large numbers of spectra in large number of events
-* Support user defined models
-* Solar Specific Models
+The following high-level goals and requirements have been identified as central to the development of Sunkit-SPEX:
+
+* **Open Development**: Community-driven development with open code reviews, issue tracking, and design discussions.
+* **Open Source**: Fully open-licensed code base enabling transparency, reuse, and extensibility.
+* **Python-First**: Native Python design with integration into common scientific packages like Astropy, NumPy, and SciPy.
+
+* **Interactive Analysis**: Support interactive analysis such as adjusting time/energy bins, models, and visualisation of fit results.
+
+* **Flexible Spectral Data Containers**: Support for multi-dimensional, multi-instrument, and multi-observation spectral datasets with standard APIs.
+
+* **Joint Fitting Framework**: Enable complex joint fitting across instruments and time, supporting heterogeneous statistical assumptions per observation.
+
+* **Large-Scale Analysis**: Facilitate batch processing and statistical exploration of thousands of spectra across solar events.
+
+* **User-Defined Models**: Allow users to plug in custom physical models and explore alternative formulations.
+
+* **Solar-Specific Models**: Include canonical solar models such as thick/thin target bremsstrahlung, albedo and extensions such as directivity and polarisation.
+
+* **Support for Future Instruments**: Enable imaging spectroscopy, polarimetry, and data from focusing optics instruments.
 
 ### Existing Packages and Libaries
 | Library                                  | OSPEX | SHERPA | XSPEC | SPEX |
@@ -57,15 +64,24 @@ doesn't follow modern open development practices. The commerial liceanse and dev
 open science mandates. OSPEX provides access to specific solar model e.g. the thick and thin target hard X-ray models 
 and their deriviaties. OSPEX provides and GUI and scripting interface and support the analysis of many spectra.
 
-#### [Sherpa]()
+#### [SHERPA](https://cxc.cfa.harvard.edu/sherpa/)
+SHERPA is an open-source modeling and fitting library developed by the Chandra X-ray Center. It supports complex fitting workflows and user-defined models, but its solar-specific support is minimal. Python integration exists but is not fully native or interactive for exploratory use cases.
 
-#### [XSPEC]()
+#### [XSPEC](https://heasarc.gsfc.nasa.gov/xanadu/xspec/) 
+XSPEC is widely used in astrophysics and supports powerful statistical modeling. However, its Python interface is secondary, and it lacks interactive capabilities and support for solar-specific physics. It also assumes centralized observations and is not optimized for heliospheric variability.
+
+## The need and vision for sunkit-spex
+
+Sunkit-SPEX is envisioned as a next-generation tool that addresses the following unmet needs:
+
+* Modern, community-led development with transparency and collaboration at its core.
+* Python-first design, ensuring accessibility and integration with the scientific Python stack.
+* Purpose-built for solar spectroscopy, but extensible to other domains.
+* Full support for existing and upcoming mission data, including multi-vantage, polarized, and imaging spectroscopy.
+* Native support for joint fitting with flexible statistical modeling.
+* Scalability for high-volume data from long-duration events or high-cadence instruments.
+* Emphasis on user experience with interactive tools and modular APIs.
 
 
-## The need and desire for sunkit-spex
-
-Open development
-Python
-solar model
-imaging spectroscopy
-support current multi-viewpoint observation and future instruments and models (polarisation, directivity, imaging spectroscopy, focusing optics)
+## Decision Rationale
+Sunkit-SPEX represents a foundational shift toward a modern, open, and extensible ecosystem for solar X-ray and spectral data analysis. It fills a critical gap in current capabilities and aligns with the scientific community's values of openness, reproducibility, and collaboration. This proposal provides the rationale for its continued development and adoption.
