@@ -1,8 +1,8 @@
-# SSEP-2 - The Rational for sunkit-spex 
+# SSEP-2 - The Rationale for sunkit-spex 
 
 | SSEP          | 2                                                   |
 |---------------|-----------------------------------------------------|
-| Title         | The Rational for sunkit-spex                        |
+| Title         | The Rationale for sunkit-spex                        |
 | Author(s)     | [First Last](https://orcid.org/0000-0000-0000-0000) |
 | Contact Email | <me@myemail.org>                                    |
 | Date-created  | YYYY-MM-DD                                          |
