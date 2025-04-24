@@ -145,7 +145,7 @@ class Response(NDCube):
 
     transmission
 
-    effective area
+    effective_area
     """
 
 ```
