@@ -59,6 +59,33 @@ Seems insired by Astrpoy modeling but
 ### Proposal
 Create an astropy modeling like system follow a similar API but remove some of the constraints currently 
 
+```python
+class Model:
+    r"""
+    A base model class
+
+    Parameters
+    ----------
+    inputs : array or quantity 
+         
+
+    *parameters : 
+    ````
+
+    def __init__(inputs=None *parameters):
+        self.inputs=inputs
+
+    def evaluate(self, inputs, *parametes
+        r"""
+ 
+        """
+
+    def _model_for_fitting()
+        
+
+     
+
+```
 
 
 ## Decision Rationale
