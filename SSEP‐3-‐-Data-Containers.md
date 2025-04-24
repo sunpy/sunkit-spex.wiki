@@ -96,7 +96,7 @@ class Spectrum(NDCube):
     Note that "1D" in this case refers to the fact that there is only one
     spectral axis.  `Spectrum` can contain "vector 1D spectra" by having the
     ``flux`` have a shape with dimension greater than 1.
-
+    
     Notes
     -----
     A stripped down version of `Spectrum1D` from `specutils`.
@@ -128,8 +128,7 @@ class Spectrum(NDCube):
     exposure_time : `~astropy.units.Quantity`
         The effective or actual exposure time use to normalise the data
     area : `~astropy.units.Quantity`
-    
-    
+    """
 ```
 
 
