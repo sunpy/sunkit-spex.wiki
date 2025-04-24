@@ -70,17 +70,26 @@ class Model:
          
 
     *parameters : 
-    ````
+    """
 
     def __init__(inputs=None *parameters):
         self.inputs=inputs
 
-    def evaluate(self, inputs, *parametes
+    def evaluate(self, input=None, *parameters
         r"""
  
         """
+        if input is None and self.input is None
+            raise Error()
+
+         
 
     def _model_for_fitting()
+        r"""
+        Return a model for fitting 
+
+        Handels fixed and tied parameters etc
+        """
         
 
      
